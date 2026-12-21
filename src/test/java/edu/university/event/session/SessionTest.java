@@ -23,6 +23,15 @@ class SessionTest {
     }
 
     @Test
+    void duplicateParticipantIdCannotTakeAnotherSeat() {
+        Session session = new Session("S1", "Java Concurrency", 2);
+
+        assertEquals(RegistrationStatus.REGISTERED, session.register(new Participant("P1", "Amina")));
+        assertEquals(RegistrationStatus.DUPLICATE, session.register(new Participant("P1", "Amina Khan")));
+        assertEquals(1, session.registrations().size());
+    }
+
+    @Test
     void rejectsNewParticipantWhenSessionIsFull() {
         Session session = new Session("S1", "Java Concurrency", 1);
 

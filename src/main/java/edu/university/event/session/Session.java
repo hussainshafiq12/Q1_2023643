@@ -5,8 +5,9 @@ import edu.university.event.registration.RegistrationRecord;
 import edu.university.event.registration.RegistrationStatus;
 
 import java.time.Instant;
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.locks.ReentrantLock;
 
@@ -15,7 +16,7 @@ public final class Session {
     private final String id;
     private final String title;
     private final int capacity;
-    private final List<RegistrationRecord> registrations = new ArrayList<>();
+    private final Map<String, RegistrationRecord> registrations = new LinkedHashMap<>();
     private final ReentrantLock lock = new ReentrantLock();
 
     public Session(String id, String title, int capacity) {
@@ -46,15 +47,14 @@ public final class Session {
         Objects.requireNonNull(participant, "participant");
         lock.lock();
         try {
-            for (RegistrationRecord record : registrations) {
-                if (record.participantId().equals(participant.id())) {
-                    return RegistrationStatus.DUPLICATE;
-                }
+            // A single lock protects the duplicate check, capacity check, and record insertion.
+            if (registrations.containsKey(participant.id())) {
+                return RegistrationStatus.DUPLICATE;
             }
             if (registrations.size() >= capacity) {
                 return RegistrationStatus.SESSION_FULL;
             }
-            registrations.add(new RegistrationRecord(participant.id(), id, Instant.now()));
+            registrations.put(participant.id(), new RegistrationRecord(participant.id(), id, Instant.now()));
             return RegistrationStatus.REGISTERED;
         } finally {
             lock.unlock();
@@ -64,7 +64,7 @@ public final class Session {
     public List<RegistrationRecord> registrations() {
         lock.lock();
         try {
-            return List.copyOf(registrations);
+            return List.copyOf(registrations.values());
         } finally {
             lock.unlock();
         }

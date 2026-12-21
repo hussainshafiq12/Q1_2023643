@@ -1,0 +1,100 @@
+﻿{
+    "project":  "Q1_2023643",
+    "serverVersion":  "26.12.0.136340",
+    "revision":  "b91e45c53681960d905cfd0611be3dc50e5f935e",
+    "qualityGate":  {
+                        "status":  "OK",
+                        "conditions":  [
+                                           {
+                                               "status":  "OK",
+                                               "metricKey":  "new_duplicated_lines_density",
+                                               "comparator":  "GT",
+                                               "errorThreshold":  "3",
+                                               "actualValue":  "0.0"
+                                           },
+                                           {
+                                               "status":  "OK",
+                                               "metricKey":  "new_violations",
+                                               "comparator":  "GT",
+                                               "errorThreshold":  "0",
+                                               "actualValue":  "0"
+                                           }
+                                       ],
+                        "ignoredConditions":  false,
+                        "period":  {
+                                       "mode":  "PREVIOUS_VERSION",
+                                       "date":  "2026-12-21T09:35:37+0500"
+                                   },
+                        "caycStatus":  "compliant"
+                    },
+    "measures":  [
+                     {
+                         "metric":  "coverage",
+                         "value":  "86.8"
+                     },
+                     {
+                         "metric":  "code_smells",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "duplicated_lines_density",
+                         "value":  "0.0"
+                     },
+                     {
+                         "metric":  "violations",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "security_hotspots",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "bugs",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "test_failures",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "lines_to_cover",
+                         "value":  "100"
+                     },
+                     {
+                         "metric":  "tests",
+                         "value":  "10"
+                     },
+                     {
+                         "metric":  "branch_coverage",
+                         "value":  "72.2"
+                     },
+                     {
+                         "metric":  "uncovered_lines",
+                         "value":  "8"
+                     },
+                     {
+                         "metric":  "vulnerabilities",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "line_coverage",
+                         "value":  "92.0"
+                     },
+                     {
+                         "metric":  "skipped_tests",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "test_errors",
+                         "value":  "0"
+                     }
+                 ],
+    "totalOpenIssues":  0,
+    "openIssues":  [
+
+                   ],
+    "totalSecurityHotspots":  0,
+    "securityHotspots":  [
+
+                         ]
+}

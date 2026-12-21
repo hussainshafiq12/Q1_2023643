@@ -1,0 +1,63 @@
+﻿{
+    "project":  "Q1_2023643",
+    "qualityGate":  {
+                        "status":  "OK",
+                        "conditions":  [
+
+                                       ],
+                        "ignoredConditions":  false,
+                        "caycStatus":  "compliant"
+                    },
+    "measures":  [
+                     {
+                         "metric":  "coverage",
+                         "value":  "61.8"
+                     },
+                     {
+                         "metric":  "bugs",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "code_smells",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "duplicated_lines_density",
+                         "value":  "0.0"
+                     },
+                     {
+                         "metric":  "lines_to_cover",
+                         "value":  "100"
+                     },
+                     {
+                         "metric":  "branch_coverage",
+                         "value":  "63.9"
+                     },
+                     {
+                         "metric":  "uncovered_lines",
+                         "value":  "39"
+                     },
+                     {
+                         "metric":  "violations",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "vulnerabilities",
+                         "value":  "0"
+                     },
+                     {
+                         "metric":  "line_coverage",
+                         "value":  "61.0"
+                     },
+                     {
+                         "metric":  "security_hotspots",
+                         "value":  "0"
+                     }
+                 ],
+    "issues":  [
+
+               ],
+    "hotspots":  [
+
+                 ]
+}

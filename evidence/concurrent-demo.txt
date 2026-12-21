@@ -1,0 +1,16 @@
+Submitting seven registration requests to three workers.
+Amina  | Java Concurrency   | REGISTERED
+Bilal  | Java Concurrency   | REGISTERED
+Hina   | Java Concurrency   | SESSION_FULL
+Amina  | Automated Testing  | REGISTERED
+Omar   | Java Concurrency   | SESSION_FULL
+Hina   | Automated Testing  | REGISTERED
+Amina  | Automated Testing  | DUPLICATE
+
+Java Concurrency (S1) has 2/2 seats taken.
+  P1 registered for S1 at 2026-12-21T04:37:10.859501500Z
+  P2 registered for S1 at 2026-12-21T04:37:10.862512900Z
+
+Automated Testing (S2) has 2/3 seats taken.
+  P1 registered for S2 at 2026-12-21T04:37:10.862512900Z
+  P3 registered for S2 at 2026-12-21T04:37:10.862512900Z

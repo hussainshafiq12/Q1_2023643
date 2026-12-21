@@ -46,6 +46,11 @@ public final class Session {
         Objects.requireNonNull(participant, "participant");
         lock.lock();
         try {
+            for (RegistrationRecord record : registrations) {
+                if (record.participantId().equals(participant.id())) {
+                    return RegistrationStatus.DUPLICATE;
+                }
+            }
             if (registrations.size() >= capacity) {
                 return RegistrationStatus.SESSION_FULL;
             }

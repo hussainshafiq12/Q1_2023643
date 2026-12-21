@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SessionTest {
     @Test
@@ -38,5 +39,20 @@ class SessionTest {
         assertEquals(RegistrationStatus.REGISTERED, session.register(new Participant("P1", "Amina")));
         assertEquals(RegistrationStatus.SESSION_FULL, session.register(new Participant("P2", "Bilal")));
         assertEquals(1, session.registrations().size());
+    }
+
+    @Test
+    void returningParticipantStillGetsDuplicateWhenSessionIsFull() {
+        Session session = new Session("S1", "Java Concurrency", 1);
+        Participant participant = new Participant("P1", "Amina");
+
+        assertEquals(RegistrationStatus.REGISTERED, session.register(participant));
+        assertEquals(RegistrationStatus.DUPLICATE, session.register(participant));
+        assertEquals(1, session.registrations().size());
+    }
+
+    @Test
+    void rejectsZeroCapacity() {
+        assertThrows(IllegalArgumentException.class, () -> new Session("S1", "Java Concurrency", 0));
     }
 }
